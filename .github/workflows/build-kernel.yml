@@ -328,6 +328,14 @@ jobs:
         run: |
           patch -p1 < <(curl -sSfL "https://raw.githubusercontent.com/WildKernels/kernel_patches/refs/heads/main/common/unicode_bypass_fix_6.1%2B.patch")
 
+      - name: Apply EVONIX's bypass charging patches
+        if: ${{ inputs.kernel_target == '66' }}
+        run: |
+          cd "$CONFIG/common"
+          patch -p1 --fuzz=3 < <(curl -sSfL "https://github.com/tmnasd/Xiaomi_Rodin_Kernel_Enhance/commit/7154f9d04c3d47d20c70b9228b172b75c1db65e8.patch")
+          patch -p1 --fuzz=3 < <(curl -sSfL "https://github.com/tmnasd/Xiaomi_Rodin_Kernel_Enhance/commit/d0af17938287f146412cda59c9bb634493b3837b.patch")
+          patch -p1 --fuzz=3 < <(curl -sSfL "https://github.com/tmnasd/Xiaomi_Rodin_Kernel_Enhance/commit/ce47702884a128bd4d1643436bfe613259e68f23.patch")
+
       - name: Build kernel (6.6 KMI, gki_defconfig -> Image + Image.lz4)
         if: ${{ inputs.kernel_target == '66' }}
         run: |
