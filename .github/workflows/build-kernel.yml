@@ -107,6 +107,8 @@ jobs:
           set -euo pipefail
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/share/boost || true
           df -h /
+      - name: Install ccache
+        run: sudo apt update && sudo apt upgrade -y && sudo apt install -y ccache python3 git curl
       - name: Configure CCache
         run: |
           export CCACHE_DIR="$HOME/.ccache"
